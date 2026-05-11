@@ -1,0 +1,15 @@
+requests
+chardet<6
+httpx
+beautifulsoup4
+pandas
+networkx
+pdfplumber
+fake-useragent
+tenacity
+tqdm
+lxml
+rapidfuzz
+python-dateutil
+orjson
+schedule

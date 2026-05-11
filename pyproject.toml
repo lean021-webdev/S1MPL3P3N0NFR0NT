@@ -1,0 +1,34 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --tb=short -p no:cacheprovider"
+filterwarnings = [
+  "ignore:Unable to find acceptable character detection dependency:requests.exceptions.RequestsDependencyWarning",
+]
+
+[tool.coverage.run]
+source = ["analysis", "core", "database", "exports", "parsers", "scrapers"]
+omit = [".deps/*", "data/*", "exports/investigacao_*/*"]
+
+[tool.ruff]
+line-length = 120
+exclude = [".deps", "data", "exports/investigacao_*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.black]
+line-length = 120
+exclude = '''
+/(
+  \.deps
+  | data
+  | exports/investigacao_.*
+)/
+'''
+
+[tool.mypy]
+python_version = "3.13"
+ignore_missing_imports = true
+exclude = ["^\\.deps/", "^data/", "^exports/investigacao_"]
+check_untyped_defs = true
